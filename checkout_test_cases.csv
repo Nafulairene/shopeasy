@@ -1,0 +1,5 @@
+Name,Step,Expected Result,Priority
+Successful checkout,First add item to cart: POST /cart/add with product_id: 1 and Authorization: fake-token-abc123. Then send POST /orders/checkout with payment_method: credit_card and Authorization: fake-token-abc123,Returns 201 with message: Order placed successfully and an order_id,Normal
+Checkout with empty cart,Send POST /orders/checkout with payment_method: credit_card and Authorization: fake-token-abc123 without adding any items to cart first,Returns 400 with error: Cart is empty,Normal
+Checkout without payment method,Add item to cart first then send POST /orders/checkout with no payment_method field and Authorization: fake-token-abc123,Returns 400 with error: Payment method required,Normal
+Checkout without token,Send POST /orders/checkout with payment_method: credit_card and no Authorization header,Returns 401 with error: Unauthorized,Normal

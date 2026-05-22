@@ -1,0 +1,5 @@
+Name,Step,Expected Result,Priority
+Add item to cart with valid token,Send POST /cart/add with product_id: 1 and Authorization: fake-token-abc123,Returns 200 with message: Wireless Mouse added to cart,Normal
+Add out-of-stock item to cart,Send POST /cart/add with product_id: 2 and Authorization: fake-token-abc123,Returns 400 with error: Product out of stock,Normal
+Add item to cart without token,Send POST /cart/add with product_id: 1 and no Authorization header,Returns 401 with error: Unauthorized,Normal
+Add item with invalid product ID,Send POST /cart/add with product_id: 99 and Authorization: fake-token-abc123,Returns 404 with error: Product not found,Normal

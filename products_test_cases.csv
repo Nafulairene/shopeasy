@@ -1,0 +1,5 @@
+Name,Step,Expected Result,Priority
+Fetch all products,Send GET /products,Returns 200 with a list of 3 products,Normal
+Filter products by category,Send GET /products?category=Electronics,Returns 200 with 2 products: Wireless Mouse and USB Hub,Normal
+Fetch single product by valid ID,Send GET /products/1,Returns 200 with product: Wireless Mouse price 25.99 stock 10,Normal
+Fetch product with invalid ID,Send GET /products/99,Returns 404 with error: Product not found,Normal
