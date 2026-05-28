@@ -1,0 +1,47 @@
+name: ShopEasy Tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run pytest and submit to Testmo
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install flask pytest requests
+
+      - name: Start ShopEasy API
+        run: |
+          python app.py &
+          sleep 3
+
+      - name: Run pytest and generate XML
+        run: |
+          pytest test_shopeasy.py -v --junit-xml=results.xml || true
+
+      - name: Install Testmo CLI
+        run: npm install -g @testmo/testmo-cli
+
+      - name: Submit results to Testmo
+        run: |
+          testmo automation:run:submit \
+            --instance ${{ secrets.TESTMO_URL || 'https://nafula.testmo.net' }} \
+            --project-id 1 \
+            --name "GitHub Actions - ShopEasy CI" \
+            --source "pytest" \
+            --results results.xml
+        env:
+          TESTMO_TOKEN: ${{ secrets.TESTMO_TOKEN }}
